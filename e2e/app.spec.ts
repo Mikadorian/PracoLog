@@ -165,7 +165,9 @@ test('PracoLog on iPhone – full flow', async ({ page, context }) => {
   if (await install2.isVisible().catch(() => false)) await install2.click()
   await expect(page.getByTestId('home-total')).toHaveText(zl('1 514,25'))
 
-  // 11) works offline (service worker)
+  // 11) works offline (service worker). Playwright's WebKit build has no service workers
+  //     (real Safari on iPhone does), so this step runs in the Chromium project.
+  if (!test.info().project.name.includes('webkit')) {
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
   await page.waitForTimeout(1500)
   await context.setOffline(true)
@@ -179,6 +181,7 @@ test('PracoLog on iPhone – full flow', async ({ page, context }) => {
   await page.mouse.click(10, 10)
   await page.getByTestId('back').click()
   await context.setOffline(false)
+  }
 
   // 12) language
   await page.getByTestId('tab-profile').click()
