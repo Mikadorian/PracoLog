@@ -14,7 +14,9 @@ export function ProfileScreen() {
   const d = useData()
   const nav = useNav()
   const [p, setP] = useState(d.profile)
-  useEffect(() => setP(d.profile), [d.profile])
+  // re-sync the form only when the stored profile really changes (save / backup import)
+  const seen = useRef(d.profile)
+  if (seen.current !== d.profile) { seen.current = d.profile; setP(d.profile) }
   const changed = JSON.stringify(p) !== JSON.stringify(d.profile)
   const [confirmImport, setConfirmImport] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
