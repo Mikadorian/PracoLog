@@ -27,6 +27,8 @@ async function addWork(page: Page, wp: string, hours: string, rate: string, satu
 }
 
 test('PracoLog on iPhone – full flow', async ({ page, context }) => {
+  page.on('console', (m) => { if (m.type() === 'error') console.log('[browser error]', m.text()) })
+  page.on('pageerror', (e) => console.log('[page error]', e.message))
   await page.goto('./')
   // iPhone install hint (shown once in Safari)
   const install = page.getByTestId('install-close')

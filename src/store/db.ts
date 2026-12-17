@@ -43,8 +43,17 @@ export interface StoredDoc {
   createdAt: number
   blob: Blob
 }
-export const docsAll = () => tx<StoredDoc[]>('docs', 'readonly', (s) => s.getAll() as IDBRequest<StoredDoc[]>)
-export const docPut = (d: StoredDoc) => tx('docs', 'readwrite', (s) => s.put(d))
+/** Safari cannot always store Blobs in IndexedDB – documents are stored as raw bytes. */
+type RawDoc = Omit<StoredDoc, 'blob'> & { bytes: ArrayBuffer; mime: string }
+export const docsAll = async (): Promise<StoredDoc[]> => {
+  const raw = await tx<RawDoc[]>('docs', 'readonly', (s) => s.getAll() as IDBRequest<RawDoc[]>)
+  return raw.map(({ bytes, mime, ...rest }) => ({ ...rest, blob: new Blob([bytes], { type: mime }) }))
+}
+export const docPut = async (d: StoredDoc) => {
+  const { blob, ...rest } = d
+  const raw: RawDoc = { ...rest, bytes: await blob.arrayBuffer(), mime: blob.type }
+  return tx('docs', 'readwrite', (s) => s.put(raw))
+}
 export const docDelete = (id: string) => tx('docs', 'readwrite', (s) => s.delete(id))
 
 /** Ask the browser to keep our data (not evicted under storage pressure). */
