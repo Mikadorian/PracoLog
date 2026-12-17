@@ -10,12 +10,13 @@
   -webkit-text-size-adjust: 100%;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+svg { flex-shrink: 0; }
 html, body { margin: 0; background: var(--cream); overscroll-behavior-y: none; overflow-x: hidden; }
 button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; padding: 0; }
 input, textarea, select { font: inherit; font-size: 16px; color: var(--ink); }
 #app { min-height: 100dvh; }
 
-.screen { padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 96px); max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; animation: fade .18s ease-out; }
+.screen { padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 96px); max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 .screen.sub { padding-top: 0; }
 @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
 .kicker { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
